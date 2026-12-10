@@ -25,6 +25,9 @@ param sqlAdminLogin string
 @description('Name of the container registry. Letters and digits only, unique in all of Azure.')
 param registryName string
 
+@description('Name of the Log Analytics workspace.')
+param workspaceName string
+
 @secure()
 @minLength(12)
 @description('Database admin password. Never a value in a committed file.')
@@ -58,6 +61,14 @@ module sqlDatabase 'modules/sql-database.bicep' = {
   }
 }
 
+module logAnalytics 'modules/log-analytics.bicep' = {
+  name: 'log-analytics'
+  params: {
+    location: location
+    workspaceName: workspaceName
+  }
+}
+
 module appService 'modules/app-service.bicep' = {
   name: 'app-service'
   params: {
@@ -69,6 +80,7 @@ module appService 'modules/app-service.bicep' = {
     sqlDatabaseName: sqlDatabase.outputs.sqlDatabaseName
     sqlAdminLogin: sqlAdminLogin
     sqlAdminPassword: sqlAdminPassword
+    workspaceId: logAnalytics.outputs.workspaceId
   }
 }
 
