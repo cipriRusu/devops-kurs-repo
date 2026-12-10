@@ -23,9 +23,9 @@ A triggered rerun will show the new version in the `/health` endpoint response.
 
 ## Logs
 
-The application logs can be found in the Azure portal, either in the Log Stream of 
+The application logs can be found in the Azure portal, either in the **Log Stream** of 
 
-app-waypoint-crusu -> Log Stream
+app-waypoint-crusu -> Log Stream example:
 
 | | | | |
 |---|---|---|---|
@@ -33,7 +33,7 @@ app-waypoint-crusu -> Log Stream
 |21:37:35.174|	Application	Info|	app-waypoint-crusu| GET / 200|
 |21:37:42.686|	Application	Info|	app-waypoint-crusu| GET /health 304|
 
-Or in the Observability Log module stream which tracks the logs and allows for KQL Querying (Query projection example):
+Or in the Observability Log module stream which tracks the logs and allows for **KQL Querying** (Query projection example):
 
 | | | | | | |
 |---|---|---|---|---|---|
@@ -45,7 +45,7 @@ Or in the Observability Log module stream which tracks the logs and allows for K
 
 2026-12-10: Deployed by triggering the last valid green deployment starting with only a valid identity.
 
-The last valid deployment [Deployment](https://github.com/cipriRusu/devops-kurs-repo/actions/runs/48573876864)
+[Last valid deployment](https://github.com/cipriRusu/devops-kurs-repo/actions/runs/48573876864)
 returns a valid response:
 
 ```json
@@ -58,7 +58,7 @@ returns a valid response:
 
 ## Evidence
 
-Earlier valid deployment [rollback](https://github.com/cipriRusu/devops-kurs-repo/actions/runs/44297440711)
+Earlier valid deployment [Previous version rollback](https://github.com/cipriRusu/devops-kurs-repo/actions/runs/44297440711)
 
 2026-12-10: Deployed an earlier version (green deployment) which returned a valid earlier version, `/health` returning:
 
