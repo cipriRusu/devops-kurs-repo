@@ -22,13 +22,13 @@ Every deployment contained the same error, which hinted the solution but in a di
 
 The federated identity didn't find the specific `environment:production` despite cleaning up the repository properly. As long as the environment is required by the pipeline itself, like:
 
-yml`
+```yaml
 deploy:
     name: Deploy
     needs: build-and-test
     environment: production
     runs-on: ubuntu-latest
-`
+```
 After removing the environment requirement from the pipeline, the automated creation of the environment dissapeared and the federated credential already present in Azure became valid again.
 
 ## What I am doing about it
