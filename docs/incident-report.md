@@ -1,4 +1,4 @@
-# Incident report (Currently placeholders, WIP)
+# Incident report
 
 ## Timeline
 
