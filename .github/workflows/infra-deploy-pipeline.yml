@@ -35,6 +35,7 @@ jobs:
       - name: Deploy the Infrastructure
         env:
           SQL_ADMIN_PASSWORD: ${{ secrets.SQL_ADMIN_PASSWORD }}
+          ALERT_EMAIL: ${{ vars.ALERT_EMAIL }}
         run: |
           az deployment group create \
             --resource-group "$AZURE_RESOURCE_GROUP" \
