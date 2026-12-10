@@ -1,40 +1,71 @@
 # Runbook
 
-A URL shortener application running in Azure App Service, specifically as asp-waypoint-crusu. In this specific
+A URL shortener application running in Azure App Service as asp-waypoint-crusu. In this specific
 version it uses the school account subscription and all the resources are located in the premade "CiprianRusu" resource group.
 
-Application's manual - [Waypoint Manual](waypoint.md)
+Application's manual - [Waypoint manual](waypoint.md)
 
-Application's hyperlink - https://app-waypoint-crusu.azurewebsites.net
+Application's hyperlink - [Waypoint link](https://app-waypoint-crusu.azurewebsites.net)
 
 ## Deploy
 
-<How a change goes from your computer to Azure. The commands, in order, and how you see that it worked.>
 Changes reach the application through PR's open on the `main` branch. A green run which ensures a basic
 level of code quality and functionality can be merged and will get automatically deployed.
 
-A valid deployment with new changes can be noticed first through the smoke test:
-
-`https://app-waypoint-crusu.azurewebsites.net/health` includes the currently active version of the application,
-the Commit ID showing the specific deployed version.
+[https://app-waypoint-crusu.azurewebsites.net/health](https://app-waypoint-crusu.azurewebsites.net/health) includes the currently active version of the application,
+the Commit ID showing the currently deployed version.
 
 
 ## Roll back
 
-<What you do when a deploy breaks the app. The commands, in order, and how you see that the previous
-version is back.>
-A rollback can be done by running any of the valid previous green deployments in the **Actions** tab. A triggered
-rerun will show the new version in the `/health` endpoint response. 
+A rollback can be done by running any of the valid previous green deployments in the **Actions** tab. 
+A triggered rerun will show the new version in the `/health` endpoint response.
 
 ## Logs
 
-<Where the logs are, and how to open them.>
-The application logs can be found in the Azure portal, either in the Log Stream of app-waypoint-crusu/asp-waypoint-crusu
+The application logs can be found in the Azure portal, either in the Log Stream of 
+
+app-waypoint-crusu -> Log Stream
+
+| | | | |
+|---|---|---|---|
+|21:35:49.042|	Application	Info|	app-waypoint-crusu| GET /health 304|
+|21:37:35.174|	Application	Info|	app-waypoint-crusu| GET / 200|
+|21:37:42.686|	Application	Info|	app-waypoint-crusu| GET /health 304|
+
+Or in the Observability Log module stream which tracks the logs and allows for KQL Querying (Query projection example):
+
+| | | | | | |
+|---|---|---|---|---|---|
+|12/10/2026, 2:34:37.206 PM| GET | /health | 80 | app-waypoint-crusu.azurewebsites.net | 503 |
+|12/10/2026, 9:37:35.175 PM| GET | /       | 80 | app-waypoint-crusu.azurewebsites.net | 200 |
+
 
 ## Last tested
 
-2026-12-11: Deployed by triggering the last valid green deployment starting with only a valid identity.
+2026-12-10: Deployed by triggering the last valid green deployment starting with only a valid identity.
+
+The last valid deployment [Deployment](https://github.com/cipriRusu/devops-kurs-repo/actions/runs/48573876864)
+returns a valid response:
+
+```json
+{
+  "status": "healthy",
+  "version": "1.0.0",
+  "commit": "ca77edcee7c072b88903ca0e8a58e9419b8bd002"
+}
+```
 
 ## Evidence
 
-<The date you rolled back, how you did it, and what `/health` showed afterwards.>
+Earlier valid deployment [rollback](https://github.com/cipriRusu/devops-kurs-repo/actions/runs/44297440711)
+
+2026-12-10: Deployed an earlier version (green deployment) which returned a valid earlier version, `/health` returning:
+
+```json
+{
+  "status": "healthy",
+  "version": "1.0.0",
+  "commit": "03e778872027db4ecb9c0e5d8082aed958905b37"
+}
+```
