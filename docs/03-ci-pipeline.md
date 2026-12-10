@@ -1,11 +1,7 @@
+
 # CI pipeline
 
 ## 1. What the scripts do
-
-### [`build.sh`](/scripts/build.sh)
-
-- The first check verifies if any of the bash scripts have any errors (skips locally if it doesn't exist).
-- The second step checks if the project contains a [`.gitignore`](/.gitignore) or [`README.md`](/README.md).
 
 ### 1.1 Test script [`test.sh`](/scripts/test.sh)
 
@@ -40,6 +36,8 @@ Newly added script which checks if the deployed application answers. It takes se
 - **parameter:** url. It is mandatory
 - **ATTEMPTS:** how many times will the loop run and try to get a response from the url. The parameter is optional with a default value of 10
 - **DELAY:** how much time will a run wait until moving to the next iteration. The parameter is optional with a default value of 5
+
+---
 
 ## 3. The failure the pipeline caught
 
