@@ -13,5 +13,6 @@ param sqlDatabaseName = 'sqldb-waypoint-${name}'
 param sqlAdminLogin = 'waypointadmin'
 
 param registryName = 'crwaypoint${name}'
+param workspaceName = 'log-waypoint-${name}'
 
 param sqlAdminPassword = readEnvironmentVariable('SQL_ADMIN_PASSWORD')

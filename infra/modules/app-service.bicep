@@ -12,6 +12,9 @@ param appServicePlanId string
 @description('Language and version, for example NODE|24-lts.')
 param linuxFxVersion string
 
+@description('Id of the Log Analytics workspace that gets the logs.')
+param workspaceId string
+
 @description('Address of the database server: the database module\'s output.')
 param sqlServerFqdn string
 
@@ -24,6 +27,25 @@ param sqlAdminLogin string
 @secure()
 @description('Database admin password. Never a value in a committed file.')
 param sqlAdminPassword string
+
+// Sends the app's logs to the workspace. Without it, nothing ends up there.
+resource appServiceDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+  name: 'to-workspace'
+  scope: appService
+  properties: {
+    workspaceId: workspaceId
+    logs: [
+      {
+        category: 'AppServiceHTTPLogs'
+        enabled: true
+      }
+      {
+        category: 'AppServiceConsoleLogs'
+        enabled: true
+      }
+    ]
+  }
+}
 
 resource appService 'Microsoft.Web/sites@2025-03-01' = {
   name: appName
