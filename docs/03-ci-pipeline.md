@@ -37,8 +37,6 @@ Newly added script which checks if the deployed application answers. It takes se
 - **ATTEMPTS:** how many times will the loop run and try to get a response from the url. The parameter is optional with a default value of 10
 - **DELAY:** how much time will a run wait until moving to the next iteration. The parameter is optional with a default value of 5
 
----
-
 ## 3. The failure the pipeline caught
 
 I have tried removing [`.gitignore`](/.gitignore) in a first insance, and then [`README.md`](/README.md) and both situations will determine the pipeline to break.

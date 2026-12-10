@@ -1,6 +1,6 @@
 # Automated deployment
 
-## The chain
+## 1. The chain
 
 Deployment to Azure so far has been handled through manually triggering it through the Azure CLI. The same script now is included in [**deploy-app-service.sh**](/scripts/deploy-app-service.sh) which is further called in the [**deploy-app-service-pipeline.yml**](/.github/workflows/deploy-app-service-pipeline.yml). This specific pipeline is triggered on changes merged into the **main** branch of the repository.
 
@@ -10,7 +10,7 @@ Assuming that no PRs will reach the **main** branch unless the changes have been
 
 After deployment, the final check is the smoke test that compares the last version running in deployment is the latest commited version. The test is just a simple check and has nothing to do with the quality of the code.
 
-## The rollback I tried
+## 2. The rollback I tried
 
 The mechanism of the smoke test adds a single file to the deployment folder which contains the SHA code of the latest commit. Test script itself checks if the latest local pushed commit is in production, and blocks deployment if not.
 

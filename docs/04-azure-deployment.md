@@ -23,8 +23,6 @@ Warmed up Kudu instance successfully.
 
 **Application URL:** https://app-waypoint-crusu.azurewebsites.net/
 
----
-
 ## 2. Application and Log Verification
 
 I made several HTTP requests, including valid and invalid requests, to verify how the application handles different states and situations. I also checked the application logs to confirm that requests were recorded.
@@ -70,8 +68,6 @@ curl \
 **Result: Successful**
 
 The application accepted the valid POST request and returned a response containing the generated link code, target URL, click count, and creation timestamp.
-
----
 
 ### 2.3 Verify Request Logging — Valid POST Request
 
@@ -148,8 +144,6 @@ curl \
 **Result: Expected error response**
 
 The application returned HTTP `404 Not Found` for the unrecognized `/something` path. The failed request was also recorded in the application logs.
-
----
 
 ## 3. Summary
 
