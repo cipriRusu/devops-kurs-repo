@@ -22,6 +22,6 @@ Agreed protocol for tagging is the following
 - **Second `0` — Feature flag:** Updated with `feat:`.
 - **Third `0` — Fix flag:** Updated with `fix:`.
 
-### 5. Documentation Updates
+### 4.1 Documentation Updates
 
 The version number does not change when updating documentation. The `docs:` tag is reserved exclusively for documentation updates.
