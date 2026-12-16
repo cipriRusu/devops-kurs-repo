@@ -5,10 +5,12 @@ COPY ./package.json ./package-lock.json ./
 
 RUN npm ci
 
-COPY /src /src
+COPY /src /app/src
+#Relative path ./src ./src
 
 ARG COMMIT
-RUN echo "$COMMIT" > /src/commit.txt
+RUN echo "$COMMIT" > /app/src/commit.txt
+#Relative path ./src/commit.txt
 
 ENV PORT=8080
 EXPOSE 8080
