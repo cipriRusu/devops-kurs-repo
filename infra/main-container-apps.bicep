@@ -47,6 +47,6 @@ module containerApp 'modules/container-app.bicep' = {
   }
 }
 
-output registryLoginServer string = containerRegistry.outputs.loginServer
-output pullIdentityPrincipalId string = pullIdentity.outputs.pullIdentityPrincipalId
+// output registryLoginServer string = containerRegistry.outputs.loginServer
+// output pullIdentityPrincipalId string = pullIdentity.outputs.pullIdentityPrincipalId
 output containerAppUrl string = containerApp.outputs.containerAppUrl
